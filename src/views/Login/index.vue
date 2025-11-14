@@ -3,7 +3,9 @@ import { loginAPI } from '@/apis/user'
 import { ref } from 'vue'
 import { useUserStore } from '@/stores'
 import { ElMessage } from 'element-plus'
+import { useRouter } from 'vue-router'
 const userStore = useUserStore()
+const router = useRouter()
 const locationOptions = [
   { label: '学生', value: 'student' },
   { label: '教师', value: 'teacher' },
@@ -43,6 +45,9 @@ const submit = async () => {
     message: '登录成功',
     duration: 2000
   })
+  setTimeout(() => {
+    router.push('/home')
+  }, 1000)
 }
 </script>
 
