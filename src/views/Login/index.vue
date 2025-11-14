@@ -1,6 +1,9 @@
 <script setup>
-// import { loginAPI } from '@/apis/login'
+import { loginAPI } from '@/apis/user'
 import { ref } from 'vue'
+import { useUserStore } from '@/stores'
+import { ElMessage } from 'element-plus'
+const userStore = useUserStore()
 const locationOptions = [
   { label: '学生', value: 'student' },
   { label: '教师', value: 'teacher' },
@@ -32,14 +35,14 @@ const rules = {
   ]
 }
 const submit = async () => {
-  ruleFormRef.value.validate()
-  console.log(ruleFormRef)
-  // ElMessage({
-  //   message:'hhhh',
-  //   type:'error'
-  // })
-  // const res = await loginAPI(form.value)
-  // console.log(res)
+  await ruleFormRef.value.validate()
+  const res = await loginAPI(form.value)
+  userStore.setUserInfo(res.data)
+  ElMessage({
+    type: 'success',
+    message: '登录成功',
+    duration: 2000
+  })
 }
 </script>
 
