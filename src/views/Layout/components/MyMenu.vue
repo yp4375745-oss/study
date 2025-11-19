@@ -7,11 +7,7 @@ import {
   House,
   User,
   Reading,
-  Memo,
-  EditPen,
-  DocumentAdd,
   Switch,
-  Check,
   Tickets,
   Setting,
   Fold
@@ -41,49 +37,99 @@ const changeShow = () => {
       <template #title>首页</template>
     </el-menu-item>
 
-    <el-sub-menu index="1">
+    <!-- <el-sub-menu index="1">
       <template #title>
         <el-icon><Reading /></el-icon>
-        <span>图书管理</span>
+        <span>教师管理</span>
       </template>
       <el-menu-item-group>
         <el-menu-item index="/booklist">
           <el-icon><Memo /></el-icon>
-          <span>图书列表</span>
+          <span>教师列表</span>
         </el-menu-item>
         <el-menu-item index="/booklist/add">
           <el-icon><DocumentAdd /></el-icon>
-          <span>添加图书</span>
+          <span>添加教师</span>
         </el-menu-item>
-        <el-menu-item index="/booklist/editor">
-          <el-icon><EditPen /></el-icon>
-          <span>编辑图书</span>
+      </el-menu-item-group>
+    </el-sub-menu> -->
+
+    <el-menu-item index="/teacher">
+      <el-icon><Reading /></el-icon>
+      <template #title>教师管理</template>
+    </el-menu-item>
+    <el-menu-item index="/student">
+      <el-icon><Filter /></el-icon>
+      <template #title>学生管理</template>
+    </el-menu-item>
+
+    <el-sub-menu index="1">
+      <template #title>
+        <el-icon><Switch /></el-icon>
+        <span>成绩管理</span>
+      </template>
+      <el-menu-item-group>
+        <el-menu-item index="/score">
+          <el-icon><Tickets /></el-icon>
+          <span>成绩列表</span>
+        </el-menu-item>
+        <el-menu-item index="/score/statistics">
+          <el-icon><Tickets /></el-icon>
+          <span>成绩统计</span>
         </el-menu-item>
       </el-menu-item-group>
     </el-sub-menu>
 
-    <el-menu-item index="/test">
-      <el-icon><Filter /></el-icon>
-      <template #title>分类管理</template>
-    </el-menu-item>
-
     <el-sub-menu index="2">
       <template #title>
         <el-icon><Switch /></el-icon>
-        <span>借阅管理</span>
+        <span>考勤管理</span>
       </template>
       <el-menu-item-group>
-        <el-menu-item index="/borrow/list">
+        <el-menu-item index="/sign">
           <el-icon><Tickets /></el-icon>
-          <span>借阅记录</span>
+          <span>学生签到</span>
         </el-menu-item>
-        <el-menu-item index="/borrow/return">
-          <el-icon><Check /></el-icon>
-          <span>归还</span>
+        <el-menu-item index="/leave/list">
+          <el-icon><Tickets /></el-icon>
+          <span>请假列表</span>
         </el-menu-item>
-        <el-menu-item index="/borrow/checkout">
-          <el-icon><EditPen /></el-icon>
-          <span>借书</span>
+        <el-menu-item index="/leave">
+          <el-icon><Tickets /></el-icon>
+          <span>请假申请</span>
+        </el-menu-item>
+        <el-menu-item index="/leave/approve">
+          <el-icon><Tickets /></el-icon>
+          <span>请假审批</span>
+        </el-menu-item>
+        <el-menu-item index="/leave/statistics">
+          <el-icon><Tickets /></el-icon>
+          <span>统计</span>
+        </el-menu-item>
+      </el-menu-item-group>
+    </el-sub-menu>
+
+    <el-sub-menu index="3">
+      <template #title>
+        <el-icon><Switch /></el-icon>
+        <span>课程管理</span>
+      </template>
+      <el-menu-item-group>
+        <el-menu-item index="/course">
+          <el-icon><Tickets /></el-icon>
+          <span>课程列表</span>
+        </el-menu-item>
+        <el-menu-item index="/courses/schedule">
+          <el-icon><Tickets /></el-icon>
+          <span>课程表</span>
+        </el-menu-item>
+        <el-menu-item index="/courses/adjust">
+          <el-icon><Tickets /></el-icon>
+          <span>调课申请</span>
+        </el-menu-item>
+        <el-menu-item index="/courses/approve">
+          <el-icon><Tickets /></el-icon>
+          <span>调课审批</span>
         </el-menu-item>
       </el-menu-item-group>
     </el-sub-menu>

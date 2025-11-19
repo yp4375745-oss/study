@@ -14,9 +14,9 @@ const locationOptions = [
 
 const ruleFormRef = ref(null)
 const form = ref({
-  username: '',
-  password: '',
-  role: 'student'
+  username: 'admin',
+  password: '123456',
+  role: 'admin'
 })
 const rules = {
   username: [

@@ -8,7 +8,7 @@ const { userInfo } = storeToRefs(userStore)
 </script>
 
 <template>
-  <div class="common-layout">
+  <div class="common-layout" style="">
     <el-row class="row">
       <el-col :span="8" class="log">
         <img
@@ -22,23 +22,36 @@ const { userInfo } = storeToRefs(userStore)
         :span="8"
         style="display: flex; align-items: center; justify-content: center"
       >
-        <span>欢迎您:{{ userInfo.userInfo.username }}</span>
+        <span>欢迎您:{{ userInfo.userInfo?.name || '未登录用户' }}</span>
       </el-col>
       <el-col :span="8"> </el-col>
     </el-row>
-    <el-container style="min-height: 93vh">
+    <el-container style="min-height: 92vh">
       <MyMenu></MyMenu>
       <el-container>
         <el-header style="padding: 0; height: 45px">
           <MyTabs></MyTabs>
         </el-header>
-        <div>
+        <div class="router-view-container">
           <router-view />
         </div>
       </el-container>
     </el-container>
   </div>
 </template>
+
+<style lang="scss">
+/* 全局样式：隐藏滚动条但保留滚动功能 */
+::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+</style>
 
 <style scoped lang="scss">
 .row {
@@ -52,5 +65,15 @@ const { userInfo } = storeToRefs(userStore)
   span {
     vertical-align: middle;
   }
+}
+
+.common-layout {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.router-view-container {
+  height: calc(100vh - 85px); /* 减去头部和导航高度 */
+  overflow: hidden;
 }
 </style>

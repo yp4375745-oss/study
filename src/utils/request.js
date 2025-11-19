@@ -2,7 +2,6 @@ import axios from 'axios'
 import { ElMessage } from 'element-plus'
 import 'element-plus/es/components/message/style/css'
 import { useUserStore } from '@/stores/index'
-
 const request = axios.create({
   baseURL: 'http://localhost:3000/api',
   timeout: 5000
@@ -12,8 +11,8 @@ request.interceptors.request.use(
   function (config) {
     // 在发送请求之前做些什么
     const userStore = useUserStore()
-    console.log(userStore.userInfo.token)
-    config.headers.Authorization = userStore.token || ''
+    const token = userStore.userInfo.token || ''
+    config.headers.Authorization = `Bearer ${token}`
     return config
   },
   function (error) {
@@ -27,16 +26,19 @@ request.interceptors.response.use(
   function (response) {
     // 2xx 范围内的状态码都会触发该函数。
     // 对响应数据做点什么
-    return response.data
+    return response?.data
   },
   function (error) {
     // 超出 2xx 范围的状态码都会触发该函数。
     // 对响应错误做点什么
     ElMessage({
-      message: error.response.data.message,
+      message: error.response?.data?.message,
       type: 'error'
     })
-    // console.log(error.response.data)
+    if (error.response.data.code === 401) {
+      location.href = '/'
+    }
+    // console.log(error.response.data.code)
     return Promise.reject(error)
   }
 )

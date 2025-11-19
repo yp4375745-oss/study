@@ -15,3 +15,9 @@ export const loginAPI = (data) => {
 
 ### layout home页面
 1. layout home页面 路由配置
+2. 静态路由搭建
+3. 创建公共组件CardLayout 用于二级页面布局 
+3.1 prop: title 页面标题
+3.2 默认插槽
+
+### 首页制作
