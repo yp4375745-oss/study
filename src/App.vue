@@ -2,7 +2,7 @@
 
 <template>
   <div>
-    <RouterView />
+    <RouterView />1
   </div>
 </template>
 
